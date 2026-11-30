@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTech Systems | IT Solutions, Sales & Services</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            900: '#070b19',
+                            800: '#0f172a',
+                            700: '#1e293b',
+                            600: '#334155'
+                        },
+                        tech: {
+                            blue: '#0284c7',
+                            cyan: '#06b6d4',
+                            accent: '#38bdf8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #070b19; color: #f8fafc; }
+        .glow-effect { box-shadow: 0 0 40px -10px rgba(6, 182, 212, 0.15); }
+        .glow-card:hover { box-shadow: 0 0 25px rgba(2, 132, 199, 0.3); }
+    </style>
+</head>
+<body class="bg-dark-950 text-slate-100 antialiased selection:bg-tech-blue selection:text-white">
+
+    <!-- Notification / Message Box (Custom modal replacement for alert) -->
+    <div id="custom-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-dark-800 border border-slate-700 rounded-2xl p-6 max-w-md w-full mx-4 shadow-2xl transform scale-95 transition-transform duration-300" id="modal-content">
+            <div class="flex items-center space-x-3 mb-4">
+                <div id="modal-icon" class="w-10 h-10 rounded-full bg-tech-blue/20 flex items-center justify-center text-tech-cyan text-xl">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 id="modal-title" class="text-lg font-bold text-white">Success</h3>
+            </div>
+            <p id="modal-message" class="text-slate-300 text-sm mb-6 leading-relaxed">Your request has been successfully processed.</p>
+            <div class="flex justify-end">
+                <button onclick="closeModal()" class="px-5 py-2.5 bg-gradient-to-r from-tech-blue to-tech-cyan hover:opacity-90 text-white font-medium rounded-xl transition shadow-lg shadow-tech-blue/20">
+                    Okay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-dark-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-tech-blue to-tech-cyan flex items-center justify-center shadow-lg shadow-tech-blue/30">
+                        <i class="fa-solid fa-microchip text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold tracking-tight text-white">Nexus<span class="text-tech-cyan">Tech</span></span>
+                        <span class="block text-[10px] text-slate-400 font-medium tracking-widest uppercase">IT & System Services</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#services" class="text-sm font-medium text-slate-300 hover:text-tech-cyan transition">Services</a>
+                    <a href="#catalog" class="text-sm font-medium text-slate-300 hover:text-tech-cyan transition">Hardware Sales</a>
+                    <a href="#amc" class="text-sm font-medium text-slate-300 hover:text-tech-cyan transition">AMC Plans</a>
+                    <a href="#calculator" class="text-sm font-medium text-slate-300 hover:text-tech-cyan transition">Quick Quote</a>
+                    <a href="#testimonials" class="text-sm font-medium text-slate-300 hover:text-tech-cyan transition">Testimonials</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-tech-cyan transition">Contact</a>
+                </nav>
+
+                <!-- CTA Button -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="tel:+18005559821" class="text-sm font-semibold text-slate-300 hover:text-white flex items-center space-x-2">
+                        <i class="fa-solid fa-phone-volume text-tech-cyan"></i>
+                        <span>(800) 555-TECH</span>
+                    </a>
+                    <a href="#calculator" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white text-sm font-semibold hover:opacity-90 shadow-lg shadow-tech-blue/25 transition">
+                        Get Estimate
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white p-2">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#services" class="block py-2 text-slate-300 hover:text-tech-cyan font-medium">Services</a>
+            <a href="#catalog" class="block py-2 text-slate-300 hover:text-tech-cyan font-medium">Hardware Sales</a>
+            <a href="#amc" class="block py-2 text-slate-300 hover:text-tech-cyan font-medium">AMC Plans</a>
+            <a href="#calculator" class="block py-2 text-slate-300 hover:text-tech-cyan font-medium">Quick Quote</a>
+            <a href="#testimonials" class="block py-2 text-slate-300 hover:text-tech-cyan font-medium">Testimonials</a>
+            <a href="#contact" class="block py-2 text-slate-300 hover:text-tech-cyan font-medium">Contact</a>
+            <div class="pt-4 border-t border-slate-800 flex flex-col space-y-3">
+                <a href="tel:+18005559821" class="text-sm font-semibold text-tech-cyan flex items-center space-x-2">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>(800) 555-TECH</span>
+                </a>
+                <a href="#calculator" class="w-full text-center py-3 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white font-semibold">
+                    Get Estimate
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden">
+        <!-- Background Glow Orbs -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-tech-blue/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/3 right-10 w-[400px] h-[400px] bg-tech-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-tech-cyan text-xs font-semibold uppercase tracking-wider">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Enterprise & Residential IT Specialists</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white">
+                        Complete IT Systems, <span class="bg-gradient-to-r from-tech-blue to-tech-cyan bg-clip-text text-transparent">Hardware & Security</span> Solutions
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Empowering businesses and homes with high-performance PC/laptop sales, advanced networking, CCTV surveillance, and proactive Annual Maintenance Contracts (AMC).
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white font-semibold text-center hover:opacity-90 shadow-xl shadow-tech-blue/30 transition transform hover:-translate-y-0.5">
+                            Explore Services
+                        </a>
+                        <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-center transition">
+                            Request Custom Quote
+                        </a>
+                    </div>
+                    <!-- Trust Badges -->
+                    <div class="pt-8 border-t border-slate-800 grid grid-cols-3 gap-4 text-center lg:text-left">
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white">15+ <span class="text-tech-cyan text-lg">Years</span></p>
+                            <p class="text-xs text-slate-400">Industry Experience</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white">2,500+</p>
+                            <p class="text-xs text-slate-400">Devices Maintained</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-3xl font-bold text-white">99.8%</p>
+                            <p class="text-xs text-slate-400">Uptime SLA Record</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right Graphic Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-tech-blue to-tech-cyan rounded-3xl blur-lg opacity-30"></div>
+                        <div class="relative bg-dark-800 border border-slate-700 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                                <span class="text-xs font-mono text-slate-400">system_status.sys</span>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-dark-900/80 border border-slate-700/60 rounded-xl p-4 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="p-2.5 rounded-lg bg-tech-blue/20 text-tech-cyan"><i class="fa-solid fa-server"></i></div>
+                                        <div>
+                                            <h4 class="text-sm font-semibold text-white">Server & Network Health</h4>
+                                            <p class="text-xs text-slate-400">All nodes operational</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold">Secure</span>
+                                </div>
+                                <div class="bg-dark-900/80 border border-slate-700/60 rounded-xl p-4 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="p-2.5 rounded-lg bg-cyan-500/20 text-tech-cyan"><i class="fa-solid fa-video"></i></div>
+                                        <div>
+                                            <h4 class="text-sm font-semibold text-white">CCTV & Surveillance</h4>
+                                            <p class="text-xs text-slate-400">16 Cameras active / 4K</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-semibold">Live</span>
+                                </div>
+                                <div class="bg-dark-900/80 border border-slate-700/60 rounded-xl p-4 flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="p-2.5 rounded-lg bg-indigo-500/20 text-indigo-400"><i class="fa-solid fa-headset"></i></div>
+                                        <div>
+                                            <h4 class="text-sm font-semibold text-white">Emergency Support</h4>
+                                            <p class="text-xs text-slate-400">Avg response time: 14m</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-semibold">24/7 Active</span>
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <a href="#contact" class="block w-full py-3 text-center bg-slate-700 hover:bg-slate-600 rounded-xl text-sm font-semibold text-white transition">
+                                    Book On-Site Engineer Visit
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid Section -->
+    <section id="services" class="py-20 bg-dark-900/50 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-tech-cyan text-xs font-bold uppercase tracking-widest">Comprehensive Solutions</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Professional IT & System Services</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">From retail sales to enterprise infrastructure maintenance, we keep your technology running seamlessly.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="bg-dark-800 border border-slate-700/80 rounded-2xl p-8 glow-card transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-tech-blue/15 text-tech-cyan flex items-center justify-center text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-laptop"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">PC & Laptop Sales & Builds</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Custom workstations, business laptops, gaming rigs, and bulk corporate IT procurements featuring top brands (Dell, HP, Lenovo, ASUS).</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-tech-cyan uppercase tracking-wider">Custom & Branded</span>
+                        <a href="#catalog" class="text-sm font-semibold text-white hover:text-tech-cyan flex items-center space-x-1">
+                            <span>View Store</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-dark-800 border border-slate-700/80 rounded-2xl p-8 glow-card transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-tech-blue/15 text-tech-cyan flex items-center justify-center text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Hardware Upgrades & Repair</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">SSD upgrades, RAM expansions, motherboard diagnostics, display replacements, and component-level chip repair with fast turnaround times.</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-tech-cyan uppercase tracking-wider">Starting at $49</span>
+                        <a href="#calculator" class="text-sm font-semibold text-white hover:text-tech-cyan flex items-center space-x-1">
+                            <span>Get Estimate</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-dark-800 border border-slate-700/80 rounded-2xl p-8 glow-card transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-tech-blue/15 text-tech-cyan flex items-center justify-center text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Networking Solutions</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Enterprise Wi-Fi mesh setups, structured LAN cabling, secure firewall configuration, VPN setup, and enterprise switch deployment.</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-tech-cyan uppercase tracking-wider">Office & Home</span>
+                        <a href="#contact" class="text-sm font-semibold text-white hover:text-tech-cyan flex items-center space-x-1">
+                            <span>Consult</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-dark-800 border border-slate-700/80 rounded-2xl p-8 glow-card transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-tech-blue/15 text-tech-cyan flex items-center justify-center text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">CCTV & Security Installation</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">HD and 4K IP security camera systems, biometric access control, night-vision dome setups, and remote smartphone surveillance configuration.</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-tech-cyan uppercase tracking-wider">Professional Setup</span>
+                        <a href="#calculator" class="text-sm font-semibold text-white hover:text-tech-cyan flex items-center space-x-1">
+                            <span>Get Estimate</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-dark-800 border border-slate-700/80 rounded-2xl p-8 glow-card transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-tech-blue/15 text-tech-cyan flex items-center justify-center text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Annual Maintenance (AMC)</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Comprehensive preventive maintenance contracts for businesses and educational institutions. Guaranteed SLA response times and priority on-site support.</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-tech-cyan uppercase tracking-wider">Plans Available</span>
+                        <a href="#amc" class="text-sm font-semibold text-white hover:text-tech-cyan flex items-center space-x-1">
+                            <span>View Plans</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="bg-dark-800 border border-slate-700/80 rounded-2xl p-8 glow-card transition duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-tech-blue/15 text-tech-cyan flex items-center justify-center text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-headset"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Technical Support & Helpdesk</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">Remote desktop assistance, virus/malware removal, data recovery solutions, software licensing, and troubleshooting for all OS platforms.</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-700/60 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-tech-cyan uppercase tracking-wider">24/7 Available</span>
+                        <a href="#contact" class="text-sm font-semibold text-white hover:text-tech-cyan flex items-center space-x-1">
+                            <span>Contact</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware & Product Sales Catalog Section -->
+    <section id="catalog" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-tech-cyan text-xs font-bold uppercase tracking-widest">Store Inventory</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Featured Hardware & Systems</h2>
+                </div>
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-buttons">
+                    <button onclick="filterProducts('all')" class="px-4 py-2 rounded-xl bg-tech-blue text-white text-xs font-semibold filter-btn transition" data-filter="all">All Products</button>
+                    <button onclick="filterProducts('laptop')" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold filter-btn transition" data-filter="laptop">Laptops & PCs</button>
+                    <button onclick="filterProducts('component')" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold filter-btn transition" data-filter="component">Components</button>
+                    <button onclick="filterProducts('security')" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold filter-btn transition" data-filter="security">CCTV & Security</button>
+                    <button onclick="filterProducts('networking')" class="px-4 py-2 rounded-xl bg-dark-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold filter-btn transition" data-filter="networking">Networking</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="product-grid">
+                <!-- Item 1 -->
+                <div class="product-card bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between" data-category="laptop">
+                    <div>
+                        <div class="relative h-48 bg-dark-900 overflow-hidden flex items-center justify-center p-4">
+                            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80" alt="Nexus Pro Workstation Laptop" class="object-cover h-full w-full rounded-lg opacity-90 hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Nexus+Pro+Laptop';">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-tech-blue/80 backdrop-blur-md text-white text-xs font-semibold">Best Seller</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-tech-cyan font-semibold uppercase tracking-wider">Business Laptop</span>
+                            <h3 class="text-lg font-bold text-white mt-1 mb-2">NexusBook Pro 15.6"</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Intel Core i7 13th Gen, 16GB RAM, 512GB NVMe SSD, Windows 11 Pro, Aluminum Chassis.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Price</span>
+                            <span class="text-xl font-bold text-white">$1,149.00</span>
+                        </div>
+                        <button onclick="addToCart('NexusBook Pro 15.6&quot;', 1149)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white text-xs font-semibold hover:opacity-90 transition">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="product-card bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between" data-category="component">
+                    <div>
+                        <div class="relative h-48 bg-dark-900 overflow-hidden flex items-center justify-center p-4">
+                            <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=600&q=80" alt="Custom Gaming Desktop PC" class="object-cover h-full w-full rounded-lg opacity-90 hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Gaming+Desktop';">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500/80 backdrop-blur-md text-white text-xs font-semibold">Ready to Ship</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-tech-cyan font-semibold uppercase tracking-wider">Desktop PC</span>
+                            <h3 class="text-lg font-bold text-white mt-1 mb-2">Apex Gamer X Desktop</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">AMD Ryzen 7, RTX 4060 Ti, 32GB DDR5 RAM, 1TB Gen4 SSD, Liquid Cooled RGB Rig.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Price</span>
+                            <span class="text-xl font-bold text-white">$1,499.00</span>
+                        </div>
+                        <button onclick="addToCart('Apex Gamer X Desktop', 1499)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white text-xs font-semibold hover:opacity-90 transition">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="product-card bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between" data-category="security">
+                    <div>
+                        <div class="relative h-48 bg-dark-900 overflow-hidden flex items-center justify-center p-4">
+                            <img src="https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=600&q=80" alt="CCTV Surveillance Kit" class="object-cover h-full w-full rounded-lg opacity-90 hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=CCTV+Kit';">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-tech-blue/80 backdrop-blur-md text-white text-xs font-semibold">Kit Special</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-tech-cyan font-semibold uppercase tracking-wider">Security</span>
+                            <h3 class="text-lg font-bold text-white mt-1 mb-2">4K 4-Channel CCTV Bundle</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">4x 4K Ultra-HD Night Vision Cameras, 1TB NVR Storage, Mobile App Support, Weatherproof IP67.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Price</span>
+                            <span class="text-xl font-bold text-white">$599.00</span>
+                        </div>
+                        <button onclick="addToCart('4K 4-Channel CCTV Bundle', 599)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white text-xs font-semibold hover:opacity-90 transition">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="product-card bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between" data-category="networking">
+                    <div>
+                        <div class="relative h-48 bg-dark-900 overflow-hidden flex items-center justify-center p-4">
+                            <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=600&q=80" alt="Enterprise Wi-Fi Router" class="object-cover h-full w-full rounded-lg opacity-90 hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Enterprise+Router';">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-indigo-500/80 backdrop-blur-md text-white text-xs font-semibold">Pro Grade</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-tech-cyan font-semibold uppercase tracking-wider">Networking</span>
+                            <h3 class="text-lg font-bold text-white mt-1 mb-2">Enterprise Wi-Fi 6 Mesh Router</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Tri-band gigabit wireless router for offices. Seamless roaming, 3,000 sq.ft coverage, WPA3 security.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Price</span>
+                            <span class="text-xl font-bold text-white">$279.00</span>
+                        </div>
+                        <button onclick="addToCart('Enterprise Wi-Fi 6 Mesh Router', 279)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white text-xs font-semibold hover:opacity-90 transition">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="product-card bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between" data-category="component">
+                    <div>
+                        <div class="relative h-48 bg-dark-900 overflow-hidden flex items-center justify-center p-4">
+                            <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=600&q=80" alt="High Speed NVMe SSD" class="object-cover h-full w-full rounded-lg opacity-90 hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=NVMe+SSD';">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-500/80 backdrop-blur-md text-white text-xs font-semibold">Fast Upgrade</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-tech-cyan font-semibold uppercase tracking-wider">Component</span>
+                            <h3 class="text-lg font-bold text-white mt-1 mb-2">2TB NVMe M.2 Gen4 SSD</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Lightning-fast read speeds up to 7,400 MB/s. Perfect for laptop or desktop storage upgrades.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Price</span>
+                            <span class="text-xl font-bold text-white">$169.00</span>
+                        </div>
+                        <button onclick="addToCart('2TB NVMe M.2 Gen4 SSD', 169)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white text-xs font-semibold hover:opacity-90 transition">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="product-card bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg flex flex-col justify-between" data-category="laptop">
+                    <div>
+                        <div class="relative h-48 bg-dark-900 overflow-hidden flex items-center justify-center p-4">
+                            <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=600&q=80" alt="Ultrabook Slim" class="object-cover h-full w-full rounded-lg opacity-90 hover:scale-105 transition duration-500" onerror="this.onerror=null;this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Ultrabook+Slim';">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-tech-blue/80 backdrop-blur-md text-white text-xs font-semibold">Lightweight</span>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs text-tech-cyan font-semibold uppercase tracking-wider">Ultrabook</span>
+                            <h3 class="text-lg font-bold text-white mt-1 mb-2">NexusAir 14" Slim Laptop</h3>
+                            <p class="text-slate-400 text-xs leading-relaxed">Intel Core i5, 16GB RAM, 512GB SSD, 2.2K Retina Display, 14-hour battery life, 2.4 lbs.</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Price</span>
+                            <span class="text-xl font-bold text-white">$899.00</span>
+                        </div>
+                        <button onclick="addToCart('NexusAir 14&quot; Slim Laptop', 899)" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white text-xs font-semibold hover:opacity-90 transition">
+                            Inquire Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AMC (Annual Maintenance Contract) Section -->
+    <section id="amc" class="py-20 bg-dark-900/50 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-tech-cyan text-xs font-bold uppercase tracking-widest">Preventive Care</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Annual Maintenance Contracts (AMC)</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">Protect your business from unexpected downtime with comprehensive IT support packages tailored for your scale.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tier 1 -->
+                <div class="bg-dark-800 border border-slate-700 rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-slate-700 text-slate-300 text-xs font-semibold mb-6">Standard Care</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Small Business</h3>
+                        <p class="text-slate-400 text-xs mb-6">Ideal for retail shops, clinics, and offices with up to 15 workstations.</p>
+                        <div class="mb-8">
+                            <span class="text-4xl font-extrabold text-white">$299</span>
+                            <span class="text-slate-400 text-sm"> / month</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Quarterly Preventive Maintenance</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Remote Helpdesk Support</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>48-Hour On-Site SLA</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Basic Antivirus Management</span></li>
+                        </ul>
+                    </div>
+                    <a href="#calculator" class="w-full py-3.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-center text-white font-semibold text-sm transition">
+                        Select Plan
+                    </a>
+                </div>
+
+                <!-- Tier 2 (Featured) -->
+                <div class="bg-gradient-to-b from-dark-800 to-dark-900 border-2 border-tech-blue rounded-3xl p-8 flex flex-col justify-between relative shadow-2xl shadow-tech-blue/10">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-tech-blue to-tech-cyan text-white text-xs font-bold uppercase tracking-wider">
+                        Most Popular
+                    </div>
+                    <div>
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-tech-blue/20 text-tech-cyan text-xs font-semibold mb-6">Professional Suite</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Corporate Growth</h3>
+                        <p class="text-slate-400 text-xs mb-6">Designed for growing companies with up to 50 systems and servers.</p>
+                        <div class="mb-8">
+                            <span class="text-4xl font-extrabold text-white">$699</span>
+                            <span class="text-slate-400 text-sm"> / month</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Monthly Preventive Maintenance</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Unlimited Remote Support</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Priority 4-Hour On-Site SLA</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Server & Network Monitoring</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Free Hardware Diagnostics</span></li>
+                        </ul>
+                    </div>
+                    <a href="#calculator" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-center text-white font-semibold text-sm shadow-lg shadow-tech-blue/30 hover:opacity-95 transition">
+                        Select Plan
+                    </a>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="bg-dark-800 border border-slate-700 rounded-3xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-slate-700 text-slate-300 text-xs font-semibold mb-6">Enterprise Grade</div>
+                        <h3 class="text-2xl font-bold text-white mb-2">Enterprise Full-Spec</h3>
+                        <p class="text-slate-400 text-xs mb-6">For multi-branch offices, educational institutions, and heavy-duty setups.</p>
+                        <div class="mb-8">
+                            <span class="text-4xl font-extrabold text-white">$1,499</span>
+                            <span class="text-slate-400 text-sm"> / month</span>
+                        </div>
+                        <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>Bi-Weekly On-Site Deep Maintenance</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>24/7 Dedicated IT Helpdesk</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>2-Hour Emergency On-Site SLA</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-tech-cyan"></i><span>CCTV & Network Security Oversight</span></li>
+                        </ul>
+                    </div>
+                    <a href="#calculator" class="w-full py-3.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-center text-white font-semibold text-sm transition">
+                        Select Plan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Quote Calculator & Service Request Section -->
+    <section id="calculator" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-tech-cyan text-xs font-bold uppercase tracking-widest">Instant Estimation</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Interactive Service & AMC Calculator</h2>
+                    </div>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Customize your service package or hardware inquiry below to instantly estimate costs and send an inquiry directly to our engineering desk.
+                    </p>
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-tech-blue/20 text-tech-cyan flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Instant Response</h4>
+                                <p class="text-xs text-slate-400">Our team reviews and confirms estimates within 30 business minutes.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-10 h-10 rounded-xl bg-tech-blue/20 text-tech-cyan flex items-center justify-center flex-shrink-0">
+                                <i class="fa-solid fa-tag"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Transparent Pricing</h4>
+                                <p class="text-xs text-slate-400">No hidden charges or unexpected parts markup. Guaranteed warranty.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Calculator Form -->
+                <div class="lg:col-span-7 bg-dark-800 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <form id="quote-form" onsubmit="submitQuoteForm(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Service Category</label>
+                                id="service-type"
+                                <select id="service-type" onchange="calculateEstimate()" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition">
+                                    <option value="repair">Hardware Repair / Upgrade</option>
+                                    <option value="amc">Annual Maintenance Contract (AMC)</option>
+                                    <option value="cctv">CCTV Surveillance Installation</option>
+                                    <option value="networking">Office Networking Setup</option>
+                                    <option value="purchase">PC / Laptop Hardware Bulk Purchase</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Device Count / Scale</label>
+                                <input type="number" id="device-count" value="5" min="1" max="500" oninput="calculateEstimate()" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Your Name</label>
+                                <input type="text" id="client-name" required placeholder="John Doe" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Email Address</label>
+                                <input type="email" id="client-email" required placeholder="john@company.com" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Phone Number</label>
+                            <input type="tel" id="client-phone" required placeholder="+1 (555) 000-0000" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Project Details / Requirements</label>
+                            <textarea rows="3" id="client-notes" placeholder="Describe your current setup or issue..." class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition"></textarea>
+                        </div>
+
+                        <!-- Live Estimate Box -->
+                        <div class="bg-dark-900 border border-slate-700 rounded-2xl p-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-slate-400 block font-medium uppercase tracking-wider">Estimated Starting Price</span>
+                                <span id="estimate-output" class="text-3xl font-extrabold text-white">$245.00</span>
+                                <span class="block text-[10px] text-slate-400 mt-1">*Final quotation confirmed after inspection</span>
+                            </div>
+                            <button type="submit" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white font-semibold text-sm shadow-lg shadow-tech-blue/30 hover:opacity-90 transition">
+                                Submit Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-dark-900/50 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-tech-cyan text-xs font-bold uppercase tracking-widest">Client Feedback</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Trusted by Businesses & Homes</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-3">Read what our long-term clients have to say about our IT services and hardware reliability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-dark-800 border border-slate-700 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-amber-400 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            "NexusTech upgraded our entire office network and installed 16 4K security cameras. Their team was professional, clean, and finished right on schedule. Zero downtime since!"
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 pt-4 border-t border-slate-700/60">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tech-blue to-tech-cyan flex items-center justify-center font-bold text-white text-sm">
+                            RM
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-white">Robert Mitchell</h4>
+                            <p class="text-xs text-slate-400">Operations Director, Apex Logistics</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-dark-800 border border-slate-700 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-amber-400 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            "We bought 25 business laptops and signed an AMC agreement with NexusTech. Whenever an employee has a technical glitch, their remote helpdesk resolves it in minutes."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 pt-4 border-t border-slate-700/60">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tech-blue to-tech-cyan flex items-center justify-center font-bold text-white text-sm">
+                            SL
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-white">Sarah Lin</h4>
+                            <p class="text-xs text-slate-400">Founder, Metro Creative Agency</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-dark-800 border border-slate-700 rounded-2xl p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-1 text-amber-400 mb-4 text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                            "Fast turnaround on custom PC builds! My workstation was repaired with a new motherboard and SSD upgrade within 24 hours. Incredible customer service and fair pricing."
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-4 pt-4 border-t border-slate-700/60">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tech-blue to-tech-cyan flex items-center justify-center font-bold text-white text-sm">
+                            DK
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-white">David Kincaid</h4>
+                            <p class="text-xs text-slate-400">Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="contact" class="py-20 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Left Info -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div>
+                        <span class="text-tech-cyan text-xs font-bold uppercase tracking-widest">Get In Touch</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Visit Our Service Center or Call Us</h2>
+                        <p class="text-slate-400 text-sm mt-3">Our certified technicians are ready to assist you with hardware sales, custom builds, and on-site emergency repairs.</p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-tech-blue/20 text-tech-cyan flex items-center justify-center flex-shrink-0 text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Service Center Headquarters</h4>
+                                <p class="text-xs text-slate-400 mt-1">742 Evergreen Terrace, Suite 300, Silicon Valley, CA 94025</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-tech-blue/20 text-tech-cyan flex items-center justify-center flex-shrink-0 text-xl">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Direct Phone Lines</h4>
+                                <p class="text-xs text-slate-400 mt-1">Sales: (800) 555-8324<br>Support: (800) 555-9821</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 rounded-xl bg-tech-blue/20 text-tech-cyan flex items-center justify-center flex-shrink-0 text-xl">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Business Hours</h4>
+                                <p class="text-xs text-slate-400 mt-1">Mon - Fri: 8:00 AM - 7:00 PM<br>Sat: 9:00 AM - 4:00 PM<br>Emergency Support: 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Contact Form -->
+                <div class="lg:col-span-7 bg-dark-800 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                    <h3 class="text-xl font-bold text-white mb-6">Send Us a Direct Message</h3>
+                    <form onsubmit="submitContactForm(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Your Name</label>
+                                <input type="text" required placeholder="Alex Morgan" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Email Address</label>
+                                <input type="email" required placeholder="alex@example.com" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Subject</label>
+                            <input type="text" required placeholder="Laptop repair inquiry / AMC quote" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-2 uppercase tracking-wider">Message</label>
+                            <textarea rows="4" required placeholder="How can our IT systems team help you today?" class="w-full bg-dark-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-tech-cyan transition"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-tech-blue to-tech-cyan text-white font-semibold text-sm shadow-lg shadow-tech-blue/30 hover:opacity-90 transition">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-900 border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-tech-blue to-tech-cyan flex items-center justify-center text-white">
+                            <i class="fa-solid fa-microchip text-sm"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">Nexus<span class="text-tech-cyan">Tech</span></span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed">
+                        Your trusted partner for high-performance hardware sales, networking solutions, CCTV security, and annual IT maintenance.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white mb-4 uppercase tracking-wider">Services</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="#services" class="hover:text-tech-cyan transition">PC & Laptop Sales</a></li>
+                        <li><a href="#services" class="hover:text-tech-cyan transition">Hardware Upgrades</a></li>
+                        <li><a href="#services" class="hover:text-tech-cyan transition">Networking Solutions</a></li>
+                        <li><a href="#services" class="hover:text-tech-cyan transition">CCTV Installation</a></li>
+                        <li><a href="#amc" class="hover:text-tech-cyan transition">Annual Maintenance (AMC)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white mb-4 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-slate-400">
+                        <li><a href="#catalog" class="hover:text-tech-cyan transition">Hardware Catalog</a></li>
+                        <li><a href="#calculator" class="hover:text-tech-cyan transition">Quick Quote Estimate</a></li>
+                        <li><a href="#testimonials" class="hover:text-tech-cyan transition">Testimonials</a></li>
+                        <li><a href="#contact" class="hover:text-tech-cyan transition">Contact & Location</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-sm font-semibold text-white mb-4 uppercase tracking-wider">Emergency Support</h4>
+                    <p class="text-xs text-slate-400 mb-4">Have an urgent network outage or hardware breakdown? Call our emergency hotline 24/7.</p>
+                    <a href="tel:+18005559821" class="inline-block px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-tech-cyan font-semibold text-xs hover:bg-slate-700 transition">
+                        <i class="fa-solid fa-phone-volume mr-2"></i> (800) 555-TECH
+                    </a>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+                &copy; 2026 NexusTech Systems Inc. All rights reserved. Professional IT & System Services.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Custom Modal replacement for alert()
+        function showModal(title, message, isSuccess = true) {
+            const modal = document.getElementById('custom-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMessage = document.getElementById('modal-message');
+            const modalIcon = document.getElementById('modal-icon');
+
+            modalTitle.innerText = title;
+            modalMessage.innerText = message;
+            
+            if(isSuccess) {
+                modalIcon.className = "w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-xl";
+                modalIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else {
+                modalIcon.className = "w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center text-tech-cyan text-xl";
+                modalIcon.innerHTML = '<i class="fa-solid fa-circle-info"></i>';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                document.getElementById('modal-content').classList.remove('scale-95');
+                document.getElementById('modal-content').classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('opacity-0');
+            document.getElementById('modal-content').classList.remove('scale-100');
+            document.getElementById('modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Product Catalog Filter
+        function filterProducts(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                if(btn.getAttribute('data-filter') === category) {
+                    btn.className = "px-4 py-2 rounded-xl bg-tech-blue text-white text-xs font-semibold filter-btn transition";
+                } else {
+                    btn.className = "px-4 py-2 rounded-xl bg-dark-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs font-semibold filter-btn transition";
+                }
+            });
+
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                if(category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Add to Cart / Inquiry Helper
+        function addToCart(productName, price) {
+            showModal("Product Inquiry Added", `Your inquiry for "${productName}" ($${price}) has been queued. Our sales engineer will contact you shortly to confirm stock and delivery.`, true);
+        }
+
+        // Interactive Estimate Calculator
+        function calculateEstimate() {
+            const serviceType = document.getElementById('service-type').value;
+            const count = parseInt(document.getElementById('device-count').value) || 1;
+            let baseRate = 99;
+
+            switch(serviceType) {
+                case 'repair':
+                    baseRate = 65;
+                    break;
+                case 'amc':
+                    baseRate = 50; // per device per month
+                    break;
+                case 'cctv':
+                    baseRate = 120; // per camera
+                    break;
+                case 'networking':
+                    baseRate = 150; // per node/room
+                    break;
+                case 'purchase':
+                    baseRate = 850; // average per system
+                    break;
+            }
+
+            let total = baseRate * count;
+            if(serviceType === 'amc') {
+                total = Math.max(299, total); // minimum AMC
+            }
+
+            document.getElementById('estimate-output').innerText = '$' + total.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        }
+
+        // Form Submissions
+        function submitQuoteForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('client-name').value;
+            showModal("Estimate Request Received!", `Thank you, ${name}! Your custom quote request has been sent to our engineering team. We will review your requirements and respond within 30 minutes.`, true);
+            event.target.reset();
+            calculateEstimate();
+        }
+
+        function submitContactForm(event) {
+            event.preventDefault();
+            showModal("Message Sent Successfully!", "Thank you for reaching out to NexusTech Systems. One of our support engineers will get back to you shortly.", true);
+            event.target.reset();
+        }
+
+        // Initial call
+        calculateEstimate();
+    </script>
+</body>
+</html>
